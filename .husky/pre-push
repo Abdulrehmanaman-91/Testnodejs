@@ -1,0 +1,33 @@
+#!/bin/sh
+
+echo "=================================================="
+echo "🛡️  DevSecOps Pre-Push Security Scan (Node.js)"
+echo "=================================================="
+
+FAILED=0
+
+for pkg in $(find . -name "package.json" -not -path "*/node_modules/*"); do
+    dir=$(dirname "$pkg")
+    echo "🔍 Scanning Node.js project in: $dir"
+
+    (cd "$dir" && npm audit --audit-level=high)
+    if [ $? -ne 0 ]; then
+        echo "❌ Vulnerabilities found in $dir"
+        FAILED=1
+    else
+        echo "✅ Security check passed in $dir"
+    fi
+done
+
+if [ $FAILED -ne 0 ]; then
+    echo "=================================================="
+    echo "❌ PUSH BLOCKED: Vulnerable dependencies detected!"
+    echo "Run 'npm audit fix' to resolve issues."
+    echo "=================================================="
+    exit 1
+fi
+
+echo "=================================================="
+echo "✅ All security checks passed! Pushing code..."
+echo "=================================================="
+exit 0

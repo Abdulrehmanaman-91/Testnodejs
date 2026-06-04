@@ -1,0 +1,18 @@
+{
+  "name": "test-nodejs-vulnerable-app",
+  "version": "1.0.0",
+  "description": "DevSecOps test - Node.js app with vulnerable dependencies",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.15",
+    "braces": "3.0.2"
+  },
+  "devDependencies": {
+    "husky": "^9.1.0"
+  }
+}
